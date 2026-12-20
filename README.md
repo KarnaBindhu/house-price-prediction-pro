@@ -1,42 +1,64 @@
-# Hyderabad House Price Prediction
+# 🏡 Hyderabad House Price Prediction
 
-A Machine Learning project that predicts residential property prices in Hyderabad using property area, BHK, property type, and location.
+An end-to-end Machine Learning project that estimates residential property prices in Hyderabad using property area, BHK, property type, and location.
 
-## Project Overview
+🌐 **Live Demo:** [Try the Application](https://house-price-prediction-pro-pprsmgeypor4mkfqievrlo.streamlit.app/)
 
-This project demonstrates a practical Machine Learning workflow, including data exploration, preprocessing, feature engineering, model comparison, evaluation, error analysis, and automated testing.
+💻 **GitHub Repository:** [House Price Prediction Pro](https://github.com/KarnaBindhu/house-price-prediction-pro)
 
-## Dataset
+---
 
-- Source: [Hugging Face - Saathwik56/houseprice](https://huggingface.co/datasets/Saathwik56/houseprice)
-- Original records: 3,660
-- Target variable: Price
+## 📌 Project Overview
 
-**Note:** The dataset documentation does not clearly establish the units of price and area. Predictions use the original dataset's price units.
+This project uses Machine Learning to estimate property prices in Hyderabad based on user-provided property details.
 
-## Features
+It demonstrates a complete ML workflow, from data collection and preprocessing to model evaluation, application development, and cloud deployment.
+
+Users can enter property information through an interactive Streamlit application and receive an estimated price.
+
+## ✨ Features
+
+- Predict property prices using a trained ML model.
+- Enter property area and BHK.
+- Select property type.
+- Enter the property location.
+- View estimated property prices.
+- Interactive Streamlit web application.
+- Deployed online using Streamlit Community Cloud.
+
+## 📊 Dataset
+
+- **Source:** [Hugging Face – Saathwik56/houseprice](https://huggingface.co/datasets/Saathwik56/houseprice)
+- **Original records:** 3,660
+- **Target variable:** Price
+
+### Input Features
 
 | Feature | Description |
 |---|---|
 | Area | Property area |
 | BHK | Number of bedrooms |
 | Property Type | Apartment, Villa, Residential Plot, etc. |
-| Location | Property location |
+| Location | Property location in Hyderabad |
 
-## Technologies
+**Important:** The dataset documentation does not clearly establish the units of price and area. Predictions therefore use the original dataset's price units.
 
-- Python, Pandas, NumPy
-- Matplotlib
-- Scikit-learn
-- Random Forest and Extra Trees
-- Joblib
-- Pytest
-- Streamlit (planned)
+## 🛠️ Technologies Used
 
-## Machine Learning Workflow
+- **Programming:** Python
+- **Data Processing:** Pandas, NumPy
+- **Data Visualization:** Matplotlib
+- **Machine Learning:** Scikit-learn
+- **Model Storage:** Joblib
+- **Testing:** Pytest
+- **Web Application:** Streamlit
+- **Version Control:** Git and GitHub
+- **Deployment:** Streamlit Community Cloud
+
+## ⚙️ Machine Learning Workflow
 
 1. Dataset collection
-2. Exploratory Data Analysis
+2. Exploratory Data Analysis (EDA)
 3. Data quality analysis
 4. Data preprocessing
 5. Feature engineering
@@ -46,81 +68,148 @@ This project demonstrates a practical Machine Learning workflow, including data 
 9. Model evaluation
 10. Error analysis
 11. Automated testing
+12. Streamlit application development
+13. Cloud deployment
 
-## Model Performance
+## 🤖 Model Selection
 
-Current leading model: Log-transformed Extra Trees Regressor.
+The final model is a **Log-transformed Extra Trees Regressor**.
 
-Evaluation used a group-aware train-test split.
+Different regression models were evaluated, and Extra Trees achieved the best results in the reported holdout evaluation.
+
+### Model Performance
+
+A group-aware train-test split was used.
 
 | Metric | Result |
 |---|---:|
-| Training records | 2,979 |
-| Testing records | 681 |
+| Training Records | 2,979 |
+| Testing Records | 681 |
 | MAE | 32.405 |
 | RMSE | 106.217 |
 | R² Score | 0.757 |
 
 ### Model Comparison
 
-| Model | MAE | RMSE | R² |
+| Model | MAE | RMSE | R² Score |
 |---|---:|---:|---:|
 | Median Baseline | 87.510 | 223.660 | -0.079 |
 | Random Forest | 37.140 | 121.238 | 0.683 |
 | Extra Trees | 32.405 | 106.217 | 0.757 |
 | Tuned Extra Trees | 34.442 | 121.720 | 0.680 |
 
-These results represent one holdout evaluation and do not guarantee performance on future listings.
+These results represent one holdout evaluation and do not guarantee performance on future property listings.
 
-## Project Structure
+## 🖥️ Application Preview
+
+The project includes an interactive Streamlit application with:
+
+- Hyderabad city background.
+- Property showcase image.
+- Property details input section.
+- Machine Learning prediction result.
+- Property summary.
+
+**Live Application:**  
+https://house-price-prediction-pro-pprsmgeypor4mkfqievrlo.streamlit.app/
+
+*Application screenshots will be added here.*
+
+## 📁 Project Structure
 
 ```text
 house-price-prediction-pro/
+│
+├── app.py
+├── assets/
+│   ├── house.jpg
+│   └── hyderabad_city.jpg
+│
 ├── data/
 │   ├── raw/
 │   └── processed/
+│
 ├── models/
 ├── notebooks/
 ├── reports/
 │   └── figures/
+│
 ├── src/
 ├── tests/
+│
 ├── requirements.txt
 ├── .gitignore
 └── README.md
-
 ```
 
-## Installation
+## 🚀 Installation and Setup
 
-Install dependencies using `pip install -r requirements.txt`.
+### 1. Clone the repository
 
-## Run the Project
+```bash
+git clone https://github.com/KarnaBindhu/house-price-prediction-pro.git
+cd house-price-prediction-pro
+```
 
-Train the model: `python src/train_model.py`
+### 2. Create a virtual environment
 
-Save the model: `python src/save_model.py`
+```bash
+python -m venv .venv
+```
 
-Generate a prediction: `python src/predict.py`
+### 3. Activate the environment
 
-## Automated Testing
+```bash
+source .venv/bin/activate
+```
 
-Run tests using `python -m pytest tests/ -v`.
+### 4. Install dependencies
 
-## Limitations
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Run the Streamlit application
+
+```bash
+python -m streamlit run app.py
+```
+
+The application will open in your browser.
+
+**Note:** The trained model file must be available in the `models/` directory to run predictions locally.
+
+## 🧪 Automated Testing
+
+Run the automated tests using:
+
+```bash
+python -m pytest tests/ -v
+```
+
+Previously completed test run: **3 tests passed.**
+
+## ⚠️ Limitations
 
 - Price and area units are not verified.
 - Property age, floor, amenities, and furnishing details are unavailable.
 - Predictions are experimental estimates, not professional property valuations.
+- Model performance may vary for properties not represented in the training data.
 
-## Future Improvements
+## 🔮 Future Improvements
 
-- Build an interactive Streamlit web application.
-- Improve data quality and feature engineering.
-- Deploy the application online.
+- Improve dataset quality and feature engineering.
+- Explore additional regression algorithms.
+- Add more property-related features.
+- Improve prediction accuracy and generalization.
+- Enhance the user interface.
 
-## Author
+## 👩‍💻 Author
 
-KarnaBindhu
+**KarnaBindhu**
 
-GitHub: https://github.com/KarnaBindhu
+GitHub: [KarnaBindhu](https://github.com/KarnaBindhu)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
