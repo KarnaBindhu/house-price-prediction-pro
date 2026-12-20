@@ -113,7 +113,11 @@ The project includes an interactive Streamlit application with:
 **Live Application:**  
 https://house-price-prediction-pro-pprsmgeypor4mkfqievrlo.streamlit.app/
 
-*Application screenshots will be added here.*
+### Homepage
+![Hyderabad House Prediction Homepage](screenshots/homepage.png)
+
+### Prediction Result
+![House Price Prediction Result](screenshots/prediction.png)
 
 ## 📁 Project Structure
 
