@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import base64
 from pathlib import Path
 
 # Page configuration
@@ -21,11 +22,50 @@ model = load_model()
 # House image
 house_image = "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&q=90"
 
+# Load Hyderabad city background
+background_path = Path(__file__).parent / "assets" / "hyderabad_city.jpg"
+background_base64 = base64.b64encode(background_path.read_bytes()).decode()
+
 # Custom UI styling
 st.markdown("""
 <style>
 .stApp {
-    background: #f8f7f3 !important;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.40), rgba(255,255,255,0.40)),
+        url("data:image/jpeg;base64,__BACKGROUND_BASE64__") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-attachment: fixed !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Glass-style prediction panel */
+.stApp [data-testid="stHorizontalBlock"] > [data-testid="column"]:nth-child(2) {
+    background: rgba(250, 252, 248, 0.97) !important;
+    padding: 28px !important;
+    border-radius: 24px !important;
+    border: 1px solid rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 16px 40px rgba(15, 40, 32, 0.20) !important;
+    min-height: 500px;
+}
+
+/* Clear input values */
+.stApp input,
+.stApp div[data-baseweb="select"] > div {
+    background-color: #ffffff !important;
+    color: #102b3f !important;
+    font-size: 16px !important;
+    border-radius: 9px !important;
+}
+
+.stApp input::placeholder {
+    color: #64748b !important;
+}
+
+.stApp [data-testid="stWidgetLabel"] p {
+    color: #102b3f !important;
+    font-size: 15px !important;
+    font-weight: 750 !important;
 }
 
 /* Premium property input styling */
@@ -195,7 +235,7 @@ footer {
     visibility: hidden;
 }
 </style>
-""", unsafe_allow_html=True)
+""".replace("__BACKGROUND_BASE64__", background_base64), unsafe_allow_html=True)
 
 # Centered header
 st.markdown(
@@ -355,9 +395,31 @@ with right:
 st.divider()
 
 st.markdown(
-    "<center style='color:#858b83;font-size:13px;'>"
-    "HomePrice | Hyderabad House Price Prediction<br>"
-    "Built with Python, Scikit-learn and Streamlit"
-    "</center>",
+    """
+    <div style="
+        background: rgba(250,252,248,0.97);
+        padding: 22px;
+        margin-top: 25px;
+        border-radius: 16px;
+        border: 1px solid #dce5dc;
+        box-shadow: 0 6px 20px rgba(15,40,32,0.12);
+        text-align: center;
+    ">
+        <div style="
+            color: #183b35;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        ">
+            HomePrice | Hyderabad House Price Prediction
+        </div>
+        <div style="
+            color: #52665c;
+            font-size: 13px;
+        ">
+            Built with Python, Scikit-learn and Streamlit
+        </div>
+    </div>
+    """,
     unsafe_allow_html=True
 )
